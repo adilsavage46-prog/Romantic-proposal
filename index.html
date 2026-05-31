@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise for You 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .welcome-screen {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-animation {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.3);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* PUZZLE SCREEN */
+        .puzzle-screen {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            animation: slideIn 0.8s ease;
+        }
+
+        .puzzle-screen.active {
+            display: block;
+        }
+
+        .puzzle-title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: white;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .puzzle-piece.flipped {
+            background: white;
+            color: #667eea;
+            border-color: #764ba2;
+        }
+
+        .puzzle-piece.matched {
+            background: #4caf50;
+            border-color: #45a049;
+            cursor: default;
+            animation: matchAnimation 0.6s ease;
+        }
+
+        @keyframes matchAnimation {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .progress {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* PROPOSAL SCREEN */
+        .proposal-screen {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            animation: slideIn 0.8s ease;
+        }
+
+        .proposal-screen.active {
+            display: block;
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: confettiFall 3s linear;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .proposal-message {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            line-height: 1.3;
+            animation: fadeInScale 0.8s ease;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .proposal-text {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .response-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-yes, .btn-no {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-no {
+            background: #eee;
+            color: #666;
+            flex: 1;
+        }
+
+        .btn-no:hover {
+            background: #ddd;
+            transform: translateX(20px);
+        }
+
+        .final-message {
+            font-size: 2em;
+            color: #4caf50;
+            margin-top: 30px;
+            animation: slideIn 0.8s ease;
+        }
+
+        .hearts {
+            font-size: 3em;
+            animation: float 3s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .welcome-screen, .puzzle-screen, .proposal-screen {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .puzzle-grid {
+                gap: 10px;
+            }
+
+            .proposal-message {
+                font-size: 1.8em;
+            }
+
+            .response-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="container">
+        <div class="welcome-screen active" id="welcomeScreen">
+            <div class="heart-animation">💕</div>
+            <h1>Hey Beautiful! 😊</h1>
+            <p class="subtitle">
+                I have something special for you.<br>
+                Complete this puzzle to reveal my message! 💫
+            </p>
+            <button class="start-btn" onclick="startPuzzle()">Start Puzzle</button>
+        </div>
+
+        <!-- Puzzle Screen -->
+        <div class="puzzle-screen" id="puzzleScreen">
+            <h2 class="puzzle-title">Memory Puzzle 🧩</h2>
+            <div class="progress">
+                Matched: <span id="matchedCount">0</span> / 6
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="puzzle-grid" id="puzzleGrid"></div>
+            <p style="color: #666; margin-top: 20px;">Find all matching pairs!</p>
+        </div>
+
+        <!-- Proposal Screen -->
+        <div class="proposal-screen" id="proposalScreen">
+            <div class="hearts">💕</div>
+            <div class="proposal-message">Will You Marry Me? 💍</div>
+            <p class="proposal-text">
+                You are my everything. My best friend, my love, my future.<br>
+                I want to spend the rest of my life with you.<br>
+                Let's build our beautiful story together.
+            </p>
+            <div class="response-buttons">
+                <button class="btn-yes" onclick="respondYes()">YES! 🎉</button>
+                <button class="btn-no" onclick="respondNo()">No 😢</button>
+            </div>
+        </div>
+
+        <!-- Final Message -->
+        <div class="puzzle-screen" id="finalScreen">
+            <div class="hearts">💍✨</div>
+            <p class="final-message">I LOVE YOU! 💕</p>
+            <p class="proposal-text">
+                You've just made me the happiest person on Earth! 🌍<br>
+                I can't wait for our forever together! 💫
+            </p>
+            <button class="start-btn" onclick="location.reload()">View Again</button>
+        </div>
+    </div>
+
+    <script>
+        const puzzleCards = [
+            { id: 1, symbol: '❤️', pair: 1 },
+            { id: 2, symbol: '💕', pair: 2 },
+            { id: 3, symbol: '🌹', pair: 3 },
+            { id: 4, symbol: '✨', pair: 4 },
+            { id: 5, symbol: '💍', pair: 5 },
+            { id: 6, symbol: '👫', pair: 6 },
+            { id: 7, symbol: '❤️', pair: 1 },
+            { id: 8, symbol: '💕', pair: 2 },
+            { id: 9, symbol: '🌹', pair: 3 },
+            { id: 10, symbol: '✨', pair: 4 },
+            { id: 11, symbol: '💍', pair: 5 },
+            { id: 12, symbol: '👫', pair: 6 },
+        ];
+
+        let shuffledCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let isLocked = false;
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function startPuzzle() {
+            document.getElementById('welcomeScreen').classList.remove('active');
+            document.getElementById('puzzleScreen').classList.add('active');
+            shuffledCards = shuffleArray(puzzleCards);
+            initPuzzle();
+        }
+
+        function initPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            grid.innerHTML = '';
+
+            shuffledCards.forEach((card) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.textContent = '?';
+                piece.dataset.id = card.id;
+                piece.dataset.pair = card.pair;
+                piece.dataset.symbol = card.symbol;
+                piece.onclick = () => flipCard(piece);
+                grid.appendChild(piece);
+            });
+        }
+
+        function flipCard(element) {
+            if (isLocked || element.classList.contains('flipped') || element.classList.contains('matched')) return;
+
+            element.classList.add('flipped');
+            element.textContent = element.dataset.symbol;
+            flippedCards.push(element);
+
+            if (flippedCards.length === 2) {
+                isLocked = true;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            const isMatch = card1.dataset.pair === card2.dataset.pair;
+
+            if (isMatch) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                updateProgress();
+
+                if (matchedPairs === 6) {
+                    setTimeout(revealProposal, 1000);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '?';
+                    card2.textContent = '?';
+                }, 1000);
+            }
+
+            flippedCards = [];
+            isLocked = false;
+        }
+
+        function updateProgress() {
+            document.getElementById('matchedCount').textContent = matchedPairs;
+            document.getElementById('progressFill').style.width = (matchedPairs / 6) * 100 + '%';
+        }
+
+        function revealProposal() {
+            document.getElementById('puzzleScreen').classList.remove('active');
+            document.getElementById('proposalScreen').classList.add('active');
+            createConfetti();
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = ['#667eea', '#764ba2', '#4caf50', '#ff6b6b', '#ffd700'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function respondYes() {
+            document.getElementById('proposalScreen').classList.remove('active');
+            document.getElementById('finalScreen').classList.add('active');
+            createConfetti();
+        }
+
+        function respondNo() {
+            alert('Come on, I know you want to say YES! 😊💕');
+        }
+    </script>
+</body>
+</html>
